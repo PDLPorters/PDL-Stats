@@ -8,14 +8,6 @@ on:
   pull_request:
   create:
 jobs:
-  notify:
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    if: ${{ always() }}
-    steps:
-      - uses: PDLPorters/devops/github-actions/irc-notifications@master
-        with:
-          target-notifications: true
   ci:
     runs-on: ${{ matrix.os }}
     if: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
@@ -42,14 +34,12 @@ jobs:
           perl-version: ${{ matrix.perl-version }}
       - name: Install PDL dependencies
         uses: PDLPorters/devops/github-actions/install-dep-pdl-dep@master
-      - name: Install gfortran
-        uses: PDLPorters/devops/github-actions/install-gfortran@master
       - name: 'ci-dist: target-all'
         uses: PDLPorters/devops/github-actions/ci-dist@master
         with:
           target-setup-perl: false
           target-install-dist-perl-deps: true
-          dist-perl-deps-configure: Devel::CheckLib ExtUtils::F77 PDL
+          dist-perl-deps-configure: PDL
           target-test-release-testing: true
           target-test: true
           test-enable-release-testing: ${{ matrix.release-test }}
